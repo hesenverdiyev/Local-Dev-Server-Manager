@@ -81,6 +81,8 @@ Wi-Fi: http://192.168.1.42:3000
 ```
 
 Scan the QR code from your phone and access your app instantly.
+![screenshot](https://github.com/user-attachments/assets/077b2962-48fd-49de-b10e-ad065d075a4b)
+
 
 ---
 
