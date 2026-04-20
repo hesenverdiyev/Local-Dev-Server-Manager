@@ -23,9 +23,7 @@ function Fix-NetworkProfile {
         Write-Host "`n[!] '$($profile.Name)' is Public -> switching to Private" -ForegroundColor Yellow
         
         try {
-            # Store original state
             $global:changedProfiles += $profile.Name
-
             Set-NetConnectionProfile -Name $profile.Name -NetworkCategory Private
             Write-Host "[+] Changed to Private" -ForegroundColor Green
         } catch {
@@ -71,8 +69,8 @@ function Get-ActiveLocalIPs {
 
 function Show-QRCode {
     param([string]$Url)
-    Write-Host "`nQR for: $Url" -ForegroundColor Cyan
     curl.exe -s "https://qrenco.de/$Url"
+    Write-Host ""
 }
 
 function Cleanup-Firewall {
@@ -126,6 +124,7 @@ try {
                 foreach ($net in $localIps) {
                     $url = "http://$($net.IPAddress):$port"
                     Write-Host "`n$($net.Interface): $url"
+                    Write-Host ""
                     Show-QRCode -Url $url
                 }
             }
